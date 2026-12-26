@@ -57536,7 +57536,7 @@ function apply3(ctx) {
   });
   ctx.remote.$mount({ package: NAME, descriptors }).then(() => {
     if (disposed) return;
-    ctx.inject(["remote." + SERVICE], (ready) => {
+    ctx.inject(["remote:" + SERVICE], (ready) => {
       api = remoteApi(ready.remote[SERVICE], methods);
       error = "";
       notify();
